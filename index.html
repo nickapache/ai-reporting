@@ -1,0 +1,487 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+:root{
+  --bg:#050810;--card:#080d1c;
+  --indigo:#6366f1;--cyan:#22d3ee;--violet:#a78bfa;
+  --green:#34d399;--amber:#fbbf24;
+  --border:rgba(99,102,241,0.14);--text:#dde6f4;--muted:#4a5568
+}
+body{font-family:-apple-system,BlinkMacSystemFont,'Segoe UI',sans-serif;background:var(--bg);color:var(--text);line-height:1.6;overflow-x:hidden}
+
+/* NEURAL GRID HERO */
+.hero{position:relative;padding:5.5rem 2rem 4rem;text-align:center;overflow:hidden}
+.hero-bg{position:absolute;inset:0;background:radial-gradient(ellipse 140% 70% at 50% -10%,rgba(99,102,241,0.12) 0%,rgba(34,211,238,0.06) 45%,transparent 70%)}
+.grid-neural{position:absolute;inset:0;background-image:radial-gradient(circle,rgba(99,102,241,0.15) 1px,transparent 1px);background-size:32px 32px;pointer-events:none;opacity:.5}
+.hero-chip{display:inline-flex;align-items:center;gap:7px;background:rgba(99,102,241,0.1);border:1px solid rgba(99,102,241,0.3);color:var(--indigo);border-radius:20px;font-size:11px;font-weight:700;padding:5px 15px;letter-spacing:.1em;text-transform:uppercase;margin-bottom:1.5rem}
+.hero h1{font-size:clamp(2.8rem,7vw,4.8rem);font-weight:900;line-height:1.05;letter-spacing:-.03em;background:linear-gradient(135deg,#fff 15%,#c4b5fd 55%,var(--cyan) 100%);-webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text;margin-bottom:.6rem}
+.hero-role{font-size:1rem;color:var(--muted);margin-bottom:.5rem;font-weight:500}
+.hero-tagline{font-size:1.15rem;font-weight:500;color:#9baab8;max-width:640px;margin:0 auto 2rem;line-height:1.6}
+.hero-tagline em{color:var(--cyan);font-style:normal}
+.tag-cloud{display:flex;flex-wrap:wrap;gap:8px;justify-content:center}
+.tc{background:rgba(255,255,255,0.04);border:1px solid rgba(255,255,255,0.07);color:#6b7d8e;border-radius:6px;font-size:12px;font-weight:500;padding:4px 12px}
+.tc.hi{border-color:rgba(99,102,241,0.35);color:var(--indigo);background:rgba(99,102,241,0.07)}
+.tc.hi2{border-color:rgba(34,211,238,0.35);color:var(--cyan);background:rgba(34,211,238,0.06)}
+.tc.hi3{border-color:rgba(167,139,250,0.35);color:var(--violet);background:rgba(167,139,250,0.06)}
+
+/* STAT BAR */
+.statbar{display:grid;grid-template-columns:repeat(auto-fit,minmax(110px,1fr));background:#060b18;border-top:1px solid var(--border);border-bottom:1px solid var(--border)}
+.stat{padding:1.3rem .8rem;text-align:center;border-right:1px solid var(--border)}
+.stat:last-child{border-right:none}
+.sn{display:block;font-size:1.8rem;font-weight:900;line-height:1;background:linear-gradient(135deg,var(--cyan),var(--indigo));-webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text}
+.sl{font-size:9px;text-transform:uppercase;letter-spacing:.1em;color:var(--muted);margin-top:4px}
+
+/* INTRO CALLOUT */
+.callout{max-width:820px;margin:3rem auto;padding:1.8rem 2rem;background:rgba(99,102,241,0.05);border:1px solid rgba(99,102,241,0.18);border-radius:14px;text-align:center}
+.callout-label{font-size:10px;font-weight:800;letter-spacing:.15em;text-transform:uppercase;color:var(--indigo);margin-bottom:.8rem}
+.callout p{font-size:1rem;color:#8ba0b2;line-height:1.7}
+.callout strong{color:var(--text);font-weight:600}
+
+/* SECTIONS */
+.sec{padding:2.5rem 2rem;max-width:1100px;margin:0 auto}
+.sh{display:flex;align-items:center;gap:12px;margin-bottom:1.8rem;padding-bottom:1rem;border-bottom:1px solid rgba(99,102,241,0.08)}
+.si{width:42px;height:42px;border-radius:10px;display:flex;align-items:center;justify-content:center;font-size:20px;flex-shrink:0}
+.si-i{background:rgba(99,102,241,0.1)}
+.si-c{background:rgba(34,211,238,0.1)}
+.si-v{background:rgba(167,139,250,0.1)}
+.si-g{background:rgba(52,211,153,0.1)}
+.si-a{background:rgba(251,191,36,0.1)}
+.sh-title{font-size:1.15rem;font-weight:700;color:#fff}
+.sh-sub{font-size:12px;color:var(--muted);margin-top:2px}
+.divider{height:1px;background:rgba(99,102,241,0.06)}
+
+/* CARDS */
+.g3{display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:14px}
+.g2{display:grid;grid-template-columns:repeat(auto-fit,minmax(340px,1fr));gap:14px}
+.card{background:var(--card);border:1px solid rgba(255,255,255,0.06);border-radius:12px;padding:1.3rem;position:relative;overflow:hidden;transition:border-color .2s,transform .2s}
+.card:hover{border-color:rgba(99,102,241,0.3);transform:translateY(-2px)}
+.ct{position:absolute;top:0;left:0;right:0;height:2px}
+.ct-i{background:linear-gradient(90deg,var(--indigo),#4338ca)}
+.ct-c{background:linear-gradient(90deg,var(--cyan),#0891b2)}
+.ct-v{background:linear-gradient(90deg,var(--violet),#7c3aed)}
+.ct-g{background:linear-gradient(90deg,var(--green),#059669)}
+.ct-a{background:linear-gradient(90deg,var(--amber),#d97706)}
+.cpub{font-size:10px;font-weight:700;letter-spacing:.12em;text-transform:uppercase;margin-bottom:8px;display:flex;align-items:center;gap:6px;color:var(--muted)}
+.d{width:6px;height:6px;border-radius:50%;flex-shrink:0}
+.d-dl{background:var(--green)}.d-tb{background:var(--cyan)}.d-ct{background:var(--amber)}
+.card h3{font-size:14px;font-weight:600;color:#dde6f4;line-height:1.4;margin-bottom:8px}
+.card p{font-size:12px;color:var(--muted);line-height:1.6}
+.cfoot{margin-top:12px;padding-top:10px;border-top:1px solid rgba(255,255,255,0.05);display:flex;align-items:center;justify-content:space-between;gap:6px;flex-wrap:wrap}
+.chip{font-size:10px;font-weight:700;padding:3px 9px;border-radius:20px;text-transform:uppercase;letter-spacing:.06em}
+.ch-i{background:rgba(99,102,241,0.1);color:var(--indigo)}
+.ch-c{background:rgba(34,211,238,0.1);color:var(--cyan)}
+.ch-v{background:rgba(167,139,250,0.1);color:var(--violet)}
+.ch-g{background:rgba(52,211,153,0.1);color:var(--green)}
+.ch-a{background:rgba(251,191,36,0.1);color:var(--amber)}
+.clink{font-size:11px;color:#2d3f50;text-decoration:none}
+.clink:hover{color:var(--cyan)}
+
+/* FEATURE CARD */
+.feature{background:linear-gradient(135deg,#080e22 0%,#060c1e 100%);border:1px solid rgba(99,102,241,0.22);border-radius:14px;padding:1.8rem;position:relative;overflow:hidden;margin-bottom:14px}
+.feature::before{content:'';position:absolute;top:-80px;right:-80px;width:250px;height:250px;background:radial-gradient(circle,rgba(99,102,241,0.07),transparent 70%);pointer-events:none}
+.feat-label{font-size:11px;font-weight:700;letter-spacing:.12em;text-transform:uppercase;color:var(--indigo);margin-bottom:12px;display:flex;align-items:center;gap:6px}
+.feature h3{font-size:1.05rem;font-weight:700;color:#fff;line-height:1.4;margin-bottom:10px}
+.feature p{font-size:13px;color:#5a6e80;line-height:1.65}
+.feat-tags{display:flex;flex-wrap:wrap;gap:8px;margin-top:14px}
+.feat-tag{display:flex;align-items:center;gap:5px;background:rgba(255,255,255,0.04);border:1px solid rgba(255,255,255,0.07);border-radius:6px;padding:5px 10px;font-size:11px;font-weight:600;color:#7a9db5}
+
+/* WRITING SAMPLES */
+.sample{background:var(--card);border:1px solid rgba(99,102,241,0.15);border-radius:12px;padding:1.5rem;margin-bottom:12px;position:relative}
+.sample::before{content:'';position:absolute;left:0;top:0;bottom:0;width:2px;background:linear-gradient(180deg,var(--indigo),var(--cyan));border-radius:2px 0 0 2px}
+.sample-label{font-size:9px;font-weight:800;letter-spacing:.15em;text-transform:uppercase;color:var(--indigo);margin-bottom:.6rem}
+.sample blockquote{font-size:14px;color:#c0cfe0;line-height:1.7;font-style:italic;padding-left:1rem}
+.sample .attrib{font-size:11px;color:var(--muted);margin-top:.7rem;padding-left:1rem}
+
+/* SKILLS GRID */
+.skill-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:12px;margin-top:1.5rem}
+.skill{background:var(--card);border:1px solid rgba(255,255,255,0.06);border-radius:10px;padding:1.2rem;position:relative;overflow:hidden}
+.skill::after{content:'';position:absolute;top:0;left:0;right:0;height:2px;background:linear-gradient(90deg,var(--indigo),var(--cyan))}
+.skill-icon{font-size:22px;margin-bottom:8px}
+.skill h4{font-size:13px;font-weight:600;color:#dde6f4;margin-bottom:4px}
+.skill p{font-size:12px;color:var(--muted);line-height:1.5}
+
+/* HIGHLIGHTS */
+.hl-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:12px;margin-top:1.5rem}
+.hl{background:var(--card);border:1px solid rgba(255,255,255,0.06);border-radius:10px;padding:1.2rem;display:flex;gap:12px}
+.chk{width:26px;height:26px;border-radius:6px;background:rgba(99,102,241,0.1);border:1px solid rgba(99,102,241,0.25);color:var(--indigo);font-size:13px;display:flex;align-items:center;justify-content:center;flex-shrink:0;margin-top:2px}
+.hl h4{font-size:13px;font-weight:600;color:#dde6f4;margin-bottom:4px}
+.hl p{font-size:12px;color:var(--muted);line-height:1.5}
+
+/* CLOSE */
+.close{max-width:740px;margin:3rem auto;padding:2.5rem;background:linear-gradient(135deg,#080e22,#06091e);border:1px solid rgba(99,102,241,0.22);border-radius:16px;text-align:center;position:relative;overflow:hidden}
+.close::before{content:'';position:absolute;inset:0;background:radial-gradient(ellipse 80% 50% at 50% 0%,rgba(99,102,241,0.07),transparent 70%)}
+.close h2{font-size:1.4rem;font-weight:800;color:#fff;margin-bottom:.8rem}
+.close p{font-size:.95rem;color:#5a6e80;line-height:1.7;margin-bottom:1.5rem}
+.tag-wrap{display:flex;flex-wrap:wrap;gap:8px;justify-content:center}
+.ctag{display:inline-flex;align-items:center;gap:5px;background:rgba(99,102,241,0.08);border:1px solid rgba(99,102,241,0.22);color:#c4b5fd;border-radius:6px;font-size:12px;font-weight:600;padding:3px 10px}
+
+/* FOOTER */
+.footer{background:#03050e;border-top:1px solid var(--border);padding:3rem 2rem;text-align:center}
+.fn{font-size:1.3rem;font-weight:800;color:#fff;margin-bottom:4px}
+.fr{font-size:13px;color:#2d3f50;margin-bottom:2rem}
+.cta{display:inline-flex;align-items:center;gap:8px;background:linear-gradient(135deg,#4338ca,#0e7490);color:#fff;padding:13px 30px;border-radius:8px;font-weight:700;font-size:14px;text-decoration:none;margin-bottom:2rem;transition:opacity .2s}
+.cta:hover{opacity:.85}
+.contacts{display:flex;flex-wrap:wrap;gap:10px;justify-content:center;margin-bottom:1.5rem}
+.cbtn{display:inline-flex;align-items:center;gap:7px;background:rgba(255,255,255,0.04);border:1px solid rgba(255,255,255,0.07);color:#6b7d8e;padding:8px 16px;border-radius:8px;font-size:13px;font-weight:500;text-decoration:none;transition:all .2s}
+.cbtn:hover{border-color:rgba(99,102,241,0.4);color:var(--indigo)}
+.cbtn.li{background:#0a66c2;border-color:#0a66c2;color:#fff}
+.pub-links{display:flex;gap:18px;justify-content:center;flex-wrap:wrap;margin-top:1rem}
+.pub-links a{font-size:12px;color:#2d3f50;text-decoration:none}
+.pub-links a:hover{color:var(--indigo)}
+a{text-decoration:none;color:inherit}
+</style>
+</head>
+<body>
+
+<!-- HERO -->
+<div class="hero">
+  <div class="hero-bg"></div>
+  <div class="grid-neural"></div>
+  <div class="hero-chip">🤖 AI Content Writing · Web3 Journalism</div>
+  <h1>Osato Avan-Nomayo</h1>
+  <p class="hero-role">Journalist · AI Analyst · Web3 Writer · 10 years in Crypto</p>
+  <p class="hero-tagline">He has tracked AI's collision with crypto since it began. He interviews the founders, reads the data, and writes about <em>AI</em> so that anyone can follow along.</p>
+  <div class="tag-cloud">
+    <span class="tc hi">🤖 AI x Crypto Coverage</span>
+    <span class="tc hi">🧠 LLMs and Agents</span>
+    <span class="tc hi">📊 AI Token Markets</span>
+    <span class="tc hi2">🖥️ GPU and Compute Economy</span>
+    <span class="tc hi2">🔐 AI Fraud and Scams</span>
+    <span class="tc hi2">🌐 AI and Blockchain Convergence</span>
+    <span class="tc hi3">✍️ Long-form AI Analysis</span>
+    <span class="tc hi3">🎙️ Expert Interviews</span>
+    <span class="tc">🌍 10 yrs Web3</span>
+    <span class="tc">⚗️ Chemical Engineering</span>
+    <span class="tc">📣 3 yrs Marketing</span>
+  </div>
+</div>
+
+<!-- STAT BAR -->
+<div class="statbar">
+  <div class="stat"><span class="sn">3,000+</span><span class="sl">Published Articles</span></div>
+  <div class="stat"><span class="sn">$55B</span><span class="sl">AI Token Market Covered</span></div>
+  <div class="stat"><span class="sn">$516M</span><span class="sl">AI/Crypto Funding Tracked</span></div>
+  <div class="stat"><span class="sn">6+</span><span class="sl">AI Expert Interviews</span></div>
+  <div class="stat"><span class="sn">2025</span><span class="sl">DeepSeek to Agents</span></div>
+  <div class="stat"><span class="sn">10</span><span class="sl">Years in Web3</span></div>
+</div>
+
+<!-- INTRO -->
+<div class="callout" style="margin:3rem 2rem">
+  <div class="callout-label">What He Brings to AI Content</div>
+  <p>Most content writers learn about AI and then write about it. Osato has been inside the crypto industry during the entire period when AI and blockchain began to overlap. He watched AI tokens go from niche assets to a $55 billion market. He tracked how OpenAI's launches moved crypto prices. He reported on how DeepSeek wiped billions from AI tokens in a single day. <strong>He writes about AI for readers who need to understand it clearly, quickly, and accurately.</strong></p>
+</div>
+
+<div class="divider"></div>
+
+<!-- FLAGSHIP AI STORIES -->
+<div class="sec">
+  <div class="sh">
+    <div class="si si-i">🤖</div>
+    <div>
+      <div class="sh-title">Flagship AI Stories</div>
+      <div class="sh-sub">The biggest AI coverage pieces from his published archive, all restricted to AI as the primary topic.</div>
+    </div>
+  </div>
+
+  <div class="feature" style="margin-bottom:14px">
+    <div class="feat-label">
+      <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><circle cx="12" cy="12" r="10"/><path d="M12 8v4l3 3"/></svg>
+      Multi-expert Feature · DL News · Dec 2024
+    </div>
+    <h3>What is in store for AI and crypto in 2025? Osato asked six industry experts to find out.</h3>
+    <p>This was a major forward-looking feature that brought together investors, founders, and market analysts to map out where AI and blockchain were heading. Osato coordinated six expert interviews and turned the responses into a single cohesive piece. The article covered AI token market growth, the rise of autonomous AI agents in crypto, and why the combination of AI and blockchain could add $20 trillion to the global economy by 2030. AI-linked cryptocurrencies had already grown 160% in 2024 and were worth nearly $55 billion at the time of publication. He gathered all six perspectives and wrote the piece so that a first-time reader could understand what each expert was saying and why it mattered.</p>
+    <div class="feat-tags">
+      <span class="feat-tag">🎙️ Six expert interviews</span>
+      <span class="feat-tag">📈 AI token market $55B</span>
+      <span class="feat-tag">🌐 AI plus blockchain outlook</span>
+      <span class="feat-tag">💰 $20T economic impact thesis</span>
+    </div>
+    <div style="margin-top:12px"><a href="https://www.dlnews.com/articles/people-culture/what-is-in-store-for-ai-and-crypto-in-2025/" target="_blank" class="clink" style="color:var(--indigo);font-size:12px">Read on DL News ↗</a></div>
+  </div>
+
+  <div class="g2" style="margin-bottom:14px">
+    <div class="feature" style="margin-bottom:0;border-color:rgba(34,211,238,0.2)">
+      <div class="feat-label" style="color:var(--cyan)">
+        <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="22 7 13.5 15.5 8.5 10.5 2 17"/><polyline points="16 7 22 7 22 13"/></svg>
+        Market Analysis · DL News · 2025
+      </div>
+      <h3>Why aren't AI crypto projects surging despite strong signals from OpenAI and Nvidia?</h3>
+      <p>OpenAI had just launched a new ChatGPT version. Nvidia was the most valuable company in the world. Anthropic's valuation had hit $183 billion. And yet AI-powered crypto projects were down over 50% and trading sideways. Osato interviewed Maxim Legg of Pangea and others to explain the disconnect. He also tracked that AI crypto startups had raised $516 million in 2025, a 6% increase over all of 2024. The article explained the gap between AI hype and AI token performance clearly, with real numbers and direct quotes.</p>
+      <div class="feat-tags">
+        <span class="feat-tag" style="color:var(--cyan);border-color:rgba(34,211,238,0.2)">$516M raised in 2025</span>
+        <span class="feat-tag" style="color:var(--cyan);border-color:rgba(34,211,238,0.2)">AI token market analysis</span>
+      </div>
+      <div style="margin-top:12px"><a href="https://www.dlnews.com/articles/markets/why-arent-ai-crypto-projects-surging-despite-bullish-market-signals-from-openai-and-nvidia/" target="_blank" class="clink" style="color:var(--cyan);font-size:12px">Read ↗</a></div>
+    </div>
+
+    <div class="feature" style="margin-bottom:0;border-color:rgba(167,139,250,0.2)">
+      <div class="feat-label" style="color:var(--violet)">
+        <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><rect x="2" y="3" width="20" height="14" rx="2"/><path d="M8 21h8M12 17v4"/></svg>
+        AI Threat Report · DL News · Oct 2024
+      </div>
+      <h3>Scammers use of AI to steal crypto will grow fast, Chainalysis warns</h3>
+      <p>Osato covered TRM Labs' prediction that financial groomers and scammers would sharply expand their use of AI in 2025. The story included AI face-changing services being sold for $200 worth of crypto on Huione Guarantee, and a researcher's video of a job candidate using AI face-swapping software during a live interview. He connected the trend to the growing AI scam software market and explained what it means for crypto users at every level.</p>
+      <div class="feat-tags">
+        <span class="feat-tag" style="color:var(--violet);border-color:rgba(167,139,250,0.2)">AI scam tools</span>
+        <span class="feat-tag" style="color:var(--violet);border-color:rgba(167,139,250,0.2)">Chainalysis + TRM data</span>
+      </div>
+      <div style="margin-top:12px"><a href="https://www.dlnews.com/articles/web3/scammers-use-of-ai-to-steal-crypto-will-ramp-up-exponentially-chainalysis-warns/" target="_blank" class="clink" style="color:var(--violet);font-size:12px">Read ↗</a></div>
+    </div>
+  </div>
+</div>
+
+<div class="divider"></div>
+
+<!-- AI MARKET COVERAGE -->
+<div class="sec">
+  <div class="sh">
+    <div class="si si-c">📊</div>
+    <div>
+      <div class="sh-title">AI Market and Token Coverage</div>
+      <div class="sh-sub">Tracking AI tokens, GPU markets, and how OpenAI and Nvidia moves ripple through crypto.</div>
+    </div>
+  </div>
+  <div class="g3">
+    <div class="card">
+      <div class="ct ct-i"></div>
+      <div class="cpub"><span class="d d-dl"></span> DL News · May 2024</div>
+      <h3>Is AI stealing crypto's thunder? The data says it is complicated.</h3>
+      <p>Venture funds poured $41 billion into AI deals in Q2 2024 compared to $3 billion for crypto. But Osato interviewed analysts from Lumida Wealth and PitchBook who showed the relationship was more nuanced than a simple rivalry. He explained how specific crypto sectors were actually benefiting from AI capital flows, and why some AI hype was simply bypassing crypto entirely.</p>
+      <div class="cfoot"><span class="chip ch-i">AI vs Crypto Capital</span><a href="https://www.dlnews.com/articles/markets/why-ai-isnt-to-blame-for-crypto-momentum-fading/" target="_blank" class="clink">Read ↗</a></div>
+    </div>
+
+    <div class="card">
+      <div class="ct ct-c"></div>
+      <div class="cpub"><span class="d d-dl"></span> DL News · July 2024</div>
+      <h3>AI crypto has room to grow after Nvidia's $250B market washout</h3>
+      <p>When Nvidia fell sharply, AI-linked crypto tokens took a hit. Osato wrote the post-sell-off analysis explaining why the pullback was not a structural break in the AI-blockchain investment thesis. He separated short-term price movement from longer-term fundamentals and gave readers a clear view of the recovery case.</p>
+      <div class="cfoot"><span class="chip ch-c">AI Token Analysis · NVDA</span><a href="https://www.dlnews.com/articles/markets/ai-crypto-has-room-to-rip-even-after-nvidia-washout/" target="_blank" class="clink">Read ↗</a></div>
+    </div>
+
+    <div class="card">
+      <div class="ct ct-g"></div>
+      <div class="cpub"><span class="d d-dl"></span> DL News · Aug 2024</div>
+      <h3>Meet the crypto projects cashing in on falling AI compute costs</h3>
+      <p>As GPU rental prices dropped 30% in two months from $4 to $1 per hour, some crypto projects found opportunity in the oversupply. Osato reported how Bitcoin miners were leasing data centre space to AI firms, and why the falling cost of AI compute was reshaping the crypto-AI infrastructure market.</p>
+      <div class="cfoot"><span class="chip ch-g">GPU Markets · AI Infrastructure</span><a href="https://www.dlnews.com/articles/web3/gpu-markets-profit-as-the-cost-of-training-ai-plummets/" target="_blank" class="clink">Read ↗</a></div>
+    </div>
+
+    <div class="card">
+      <div class="ct ct-v"></div>
+      <div class="cpub"><span class="d d-dl"></span> DL News · Jan 2025</div>
+      <h3>DeepSeek memecoins flood the market within hours of the AI news breaking</h3>
+      <p>When DeepSeek went viral and shook US markets, scammers launched scores of DeepSeek-branded memecoins the same day. Osato covered the story in real time, documenting how the AI narrative was being weaponised for crypto pump-and-dump schemes almost before the mainstream press had even reported on DeepSeek's model release.</p>
+      <div class="cfoot"><span class="chip ch-v">DeepSeek · AI Narrative</span><a href="https://muckrack.com/osato-avan-nomayo/articles" target="_blank" class="clink">Portfolio ↗</a></div>
+    </div>
+
+    <div class="card">
+      <div class="ct ct-a"></div>
+      <div class="cpub"><span class="d d-dl"></span> DL News · Oct 2024</div>
+      <h3>Sony building a stablecoin for gaming — why the AI-powered gaming economy needs crypto rails</h3>
+      <p>Sony Bank's stablecoin development was not just a payments story. Osato framed it correctly: the global gaming market was set to triple, and AI-powered games would need programmable money to function. He connected the Sony announcement to the broader AI-gaming-crypto convergence, explaining why stablecoin infrastructure matters to the next generation of AI-driven entertainment platforms.</p>
+      <div class="cfoot"><span class="chip ch-a">AI Gaming · Stablecoins</span><a href="https://www.dlnews.com/articles/web3/sony-to-launch-stablecoin-for-anime-playstation-games/" target="_blank" class="clink">Read ↗</a></div>
+    </div>
+
+    <div class="card">
+      <div class="ct ct-i"></div>
+      <div class="cpub"><span class="d d-dl"></span> DL News · Dec 2023</div>
+      <h3>Crypto spring and AI-blockchain hookups: what 2024 industry leaders predicted</h3>
+      <p>A year-ahead prediction piece with multiple industry voices. Osato gathered forecasts on where AI and blockchain would meet, covering decentralised compute, AI-powered DAOs, and token incentive systems for machine learning. The article documents where the AI-crypto narrative actually began in earnest as a mainstream investment thesis.</p>
+      <div class="cfoot"><span class="chip ch-i">AI Predictions · 2024 Outlook</span><a href="https://www.dlnews.com/articles/markets/get-ready-for-crypto-spring-and-stablecoin-surge-in-2024/" target="_blank" class="clink">Read ↗</a></div>
+    </div>
+  </div>
+</div>
+
+<div class="divider"></div>
+
+<!-- WRITING SAMPLES -->
+<div class="sec">
+  <div class="sh">
+    <div class="si si-v">✍️</div>
+    <div>
+      <div class="sh-title">How He Writes About AI</div>
+      <div class="sh-sub">Real opening lines and paragraphs from published AI articles. Clear, specific, and accessible.</div>
+    </div>
+  </div>
+
+  <div class="sample">
+    <div class="sample-label">📈 AI Token Market · Opening Paragraph</div>
+    <blockquote>AI-linked cryptocurrencies ballooned 160% and are now worth almost $55 billion. Investors have poured hundreds of millions into projects tapping both AI and blockchain technologies. Market watchers have reason to be bullish: researchers estimate that the combination will add another $20 trillion to the global economy by 2030.</blockquote>
+    <p class="attrib">DL News · "What is in store for AI and crypto in 2025" — three sentences that set up a global trend, give a dollar number, and give readers a reason to keep reading.</p>
+  </div>
+
+  <div class="sample">
+    <div class="sample-label">🤖 AI and Fraud · Human Context</div>
+    <blockquote>Dawid Moczadło, co-founder of AI security startup Vidoc, posted a video on X of an interview with a candidate who appears to be using AI face-changing software. The candidate's face kept glitching in real time. It was unsettling.</blockquote>
+    <p class="attrib">DL News · Scammers and AI — a technical scam trend made vivid through a specific, human example. The last sentence is four words. That is intentional.</p>
+  </div>
+
+  <div class="sample">
+    <div class="sample-label">💻 AI vs Crypto Capital · Market Context</div>
+    <blockquote>Venture funds poured $41 billion into AI deals in Q2 2024 alone, whereas crypto got $3 billion. "AI has genuinely been stealing everyone's thunder in the last 18 months," one senior PitchBook analyst told DL News. But the story is more complicated than a simple rivalry.</blockquote>
+    <p class="attrib">DL News · "Is AI stealing crypto's thunder?" — a big number, a direct quote, and a pivot that keeps the reader from assuming they already know the answer.</p>
+  </div>
+
+  <div class="sample">
+    <div class="sample-label">⚡ Breaking AI News · Speed and Accuracy</div>
+    <blockquote>Scammers have launched scores of DeepSeek memecoins since Monday. Losses from memecoin token crashes continue to mount. DeepSeek, the Chinese artificial intelligence startup that shook US markets on Monday, does not have a token.</blockquote>
+    <p class="attrib">DL News · DeepSeek memecoins — three sentences, two facts, one correction. Written the same day the news broke.</p>
+  </div>
+</div>
+
+<div class="divider"></div>
+
+<!-- AI WRITING SKILLS -->
+<div class="sec">
+  <div class="sh">
+    <div class="si si-g">🧠</div>
+    <div>
+      <div class="sh-title">What He Knows About AI</div>
+      <div class="sh-sub">The specific AI knowledge he brings to every article, built through years of covering the space.</div>
+    </div>
+  </div>
+  <div class="skill-grid">
+    <div class="skill">
+      <div class="skill-icon">🤖</div>
+      <h4>LLMs and Foundation Models</h4>
+      <p>Covered OpenAI, Anthropic, Google DeepMind, and DeepSeek as they shaped the AI token market. Understands model releases, capability jumps, and how the market reacts to each one.</p>
+    </div>
+    <div class="skill">
+      <div class="skill-icon">🖥️</div>
+      <h4>GPU and Compute Economics</h4>
+      <p>Reported on Nvidia's market moves, GPU rental pricing, Bitcoin miner diversification into AI compute, and how infrastructure supply and demand shapes the AI industry.</p>
+    </div>
+    <div class="skill">
+      <div class="skill-icon">🤝</div>
+      <h4>AI Agents</h4>
+      <p>Tracked the rise of autonomous AI agents, including Terminal of Truths launching a cryptocurrency, and the prediction that AI agents will become the biggest stablecoin users.</p>
+    </div>
+    <div class="skill">
+      <div class="skill-icon">🔐</div>
+      <h4>AI and Security</h4>
+      <p>Covered AI-powered crypto scams, deepfake fraud in hiring, and Chainalysis and TRM Labs predictions on how AI will reshape the threat landscape for digital assets.</p>
+    </div>
+    <div class="skill">
+      <div class="skill-icon">💰</div>
+      <h4>AI Token Markets</h4>
+      <p>Tracked Render, Bittensor, Fetch.ai, Near Protocol, Internet Computer, and other AI crypto projects through full market cycles, from hype peaks to post-correction analysis.</p>
+    </div>
+    <div class="skill">
+      <div class="skill-icon">📖</div>
+      <h4>Making AI Accessible</h4>
+      <p>His chemical engineering background means technical AI concepts are not a barrier. He reads the research and writes about it in plain language so non-technical readers stay with him.</p>
+    </div>
+  </div>
+</div>
+
+<div class="divider"></div>
+
+<!-- HIGHLIGHTS -->
+<div class="sec">
+  <div class="sh">
+    <div class="si si-g">✅</div>
+    <div>
+      <div class="sh-title">Highlights</div>
+      <div class="sh-sub">What he brings to an AI content writing role, backed by his published record.</div>
+    </div>
+  </div>
+  <div class="hl-grid">
+    <div class="hl">
+      <div class="chk">✓</div>
+      <div>
+        <h4>He has covered AI and crypto together since the start</h4>
+        <p>He was writing about AI tokens, AI compute infrastructure, and the AI-blockchain intersection before it became a mainstream beat. The archive goes back to 2023 and grows each year.</p>
+      </div>
+    </div>
+    <div class="hl">
+      <div class="chk">✓</div>
+      <div>
+        <h4>He interviews AI and crypto experts directly</h4>
+        <p>Six expert interviews for one AI outlook feature. Quotes from PitchBook analysts, AI token CEOs, and AI security researchers. He gets people on record, not just on background.</p>
+      </div>
+    </div>
+    <div class="hl">
+      <div class="chk">✓</div>
+      <div>
+        <h4>He writes at the right level for every audience</h4>
+        <p>He has written AI coverage for The Block's institutional readers and for BeInCrypto's general audience. He knows how to adjust the depth and language without losing accuracy.</p>
+      </div>
+    </div>
+    <div class="hl">
+      <div class="chk">✓</div>
+      <div>
+        <h4>He uses AI tools in his actual workflow</h4>
+        <p>He researches with AI, drafts with AI, and edits everything himself. He does not just write about AI tools. He works with them every day and knows what they are good at and where they fall short.</p>
+      </div>
+    </div>
+    <div class="hl">
+      <div class="chk">✓</div>
+      <div>
+        <h4>He publishes fast on breaking AI stories</h4>
+        <p>DeepSeek memecoins published same day. AI token analysis out within hours of Nvidia sell-offs. He does not wait for the news cycle to mature before publishing.</p>
+      </div>
+    </div>
+    <div class="hl">
+      <div class="chk">✓</div>
+      <div>
+        <h4>He connects AI to real money and real outcomes</h4>
+        <p>$41B into AI vs $3B into crypto. $516M raised by AI-crypto projects. GPU prices from $4 to $1 per hour. His AI writing is always grounded in numbers that readers can act on.</p>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- CLOSE -->
+<div class="close" style="margin:3rem 2rem">
+  <h2>The AI content writer who already covers AI</h2>
+  <p>He is not a general writer who picked up AI as a new topic. He has been reporting on the AI-crypto intersection for years, tracking token markets, interviewing experts, and breaking stories as the news happens. He writes about LLMs, agents, GPU compute, AI fraud, and AI token economics in plain language that any reader can understand. He already uses AI tools as part of his daily process. And he brings 10 years of Web3 knowledge to every story he writes.</p>
+  <div class="tag-wrap">
+    <span class="ctag">AI Token Coverage ✓</span>
+    <span class="ctag">LLMs and Agents ✓</span>
+    <span class="ctag">GPU and Compute ✓</span>
+    <span class="ctag">AI Security and Fraud ✓</span>
+    <span class="ctag">Expert Interviews ✓</span>
+    <span class="ctag">Breaking News ✓</span>
+    <span class="ctag">AI Writing Tools ✓</span>
+    <span class="ctag">Long-form Analysis ✓</span>
+    <span class="ctag">Data-driven Writing ✓</span>
+    <span class="ctag">Clear for Any Reader ✓</span>
+  </div>
+</div>
+
+<!-- FOOTER -->
+<div class="footer">
+  <div class="fn">Osato Avan-Nomayo</div>
+  <div class="fr">DeFi Correspondent · DL News &nbsp;|&nbsp; formerly The Block · CoinTelegraph · BeInCrypto · Bitcoinist</div>
+  <a href="https://muckrack.com/osato-avan-nomayo/articles" target="_blank" class="cta">
+    <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/></svg>
+    Full Portfolio on Muckrack
+  </a>
+  <div class="contacts">
+    <a href="tel:+2348111571785" class="cbtn">
+      <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07A19.5 19.5 0 0 1 4.69 12 19.79 19.79 0 0 1 1.55 3.18 2 2 0 0 1 3.55 1h3a2 2 0 0 1 2 1.72c.127.96.361 1.903.7 2.81a2 2 0 0 1-.45 2.11L7.91 8.7a16 16 0 0 0 6.4 6.4l1.06-.87a2 2 0 0 1 2.11-.45c.907.339 1.85.573 2.81.7A2 2 0 0 1 22 16.92z"/></svg>
+      +234 811 157 1785
+    </a>
+    <a href="mailto:sato.nomayo@gmail.com" class="cbtn">
+      <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"/><polyline points="22,6 12,13 2,6"/></svg>
+      sato.nomayo@gmail.com
+    </a>
+    <a href="http://www.linkedin.com/in/osato-avan-nomayo-a6308b171" target="_blank" class="cbtn li">
+      <svg width="15" height="15" viewBox="0 0 24 24" fill="currentColor"><path d="M20.447 20.452h-3.554v-5.569c0-1.328-.027-3.037-1.852-3.037-1.853 0-2.136 1.445-2.136 2.939v5.667H9.351V9h3.414v1.561h.046c.477-.9 1.637-1.85 3.37-1.85 3.601 0 4.267 2.37 4.267 5.455v6.286zM5.337 7.433a2.062 2.062 0 0 1-2.063-2.065 2.064 2.064 0 1 1 2.063 2.065zm1.782 13.019H3.555V9h3.564v11.452zM22.225 0H1.771C.792 0 0 .774 0 1.729v20.542C0 23.227.792 24 1.771 24h20.451C23.2 24 24 23.227 24 22.271V1.729C24 .774 23.2 0 22.222 0h.003z"/></svg>
+      LinkedIn
+    </a>
+  </div>
+  <div class="pub-links">
+    <a href="https://www.dlnews.com/authors/Osato-Avan-Nomayo/" target="_blank">DL News ↗</a>
+    <a href="https://www.theblock.co/author/osato-avan-nomayo" target="_blank">The Block ↗</a>
+    <a href="https://cointelegraph.com/authors/osato-avan-nomayo" target="_blank">CoinTelegraph ↗</a>
+    <a href="https://beincrypto.com/author/osato/" target="_blank">BeInCrypto ↗</a>
+  </div>
+</div>
+</body>
+</html>
